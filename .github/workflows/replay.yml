@@ -76,9 +76,10 @@ jobs:
           git diff --stat "$b" "$p" | tail -1
           lscpu | grep -E 'Model name|^CPU\(s\)' || true
       # pairrun 1.4.0, pinned by commit (the v1.4.0 tag), installed from npm.
-      - uses: abhinav077/pairrun@99a59b3aad90600bb88e4dbcd3afe7298ebcfcd6 # v1.4.0
+      - uses: abhinav077/pairrun@d931601dff11a9bf7eddd04a04a6388261e5fba2 # PR 59, from source
         id: pairrun
         with:
+          pairrun-version: source
           base: ${{ steps.commits.outputs.b }}
           pr: ${{ steps.commits.outputs.p }}
           mode: ${{ inputs.mode }}
