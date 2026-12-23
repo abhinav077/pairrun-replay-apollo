@@ -1,0 +1,30 @@
+# By hand: `pairrun init --yes` (1.4.0) refused, it couldn't be sure about the app's databases.
+# apollo-assembly is the whole of Apollo in one process, with its own in-memory databases (H2).
+version: 1
+
+app:
+  # Its three parts have fixed ports (8080, 8090, 8070). pairrun runs two copies side by side, so
+  # the ports come from the environment here.
+  build: >-
+    sed -i -E 's/^server.port *= *([0-9]+)/server.port=${PAIRRUN_PORT_\1:\1}/'
+    apollo-configservice/src/main/resources/configservice.properties
+    apollo-adminservice/src/main/resources/adminservice.properties
+    apollo-portal/src/main/resources/portal.properties
+    && ./mvnw --batch-mode --no-transfer-progress package -DskipTests -pl apollo-assembly -am
+  start: >-
+    PAIRRUN_PORT_8070=$PORT PAIRRUN_PORT_8080=$((PORT + 1000)) PAIRRUN_PORT_8090=$((PORT + 2000)) LOCAL_META=http://localhost:$((PORT + 1000))
+    java -Dapollo_profile=github,auth,database-discovery -Dlogging.file.name=apollo-assembly.log
+    -jar "$(ls apollo-assembly/target/apollo-assembly-*.jar | grep -v -e sources -e javadoc | head -1)"
+  ready: /signin
+  seed: bash perf/seed.sh
+  unset: [SPRING*, APOLLO*, JAVA_TOOL_OPTIONS, JDK_JAVA_OPTIONS, _JAVA_OPTIONS]
+
+flows:
+  - perf/home.spec.ts
+  - perf/app.spec.ts
+  - perf/users.spec.ts
+
+auth:
+  setup: perf/login.setup.ts
+
+blocking: on
