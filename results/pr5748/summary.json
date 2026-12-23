@@ -5,13 +5,13 @@
   "merged": "5849bdc9edc45a1323eafba5ee022ffdb5f32d91",
   "b": "dc06f4bcaac987230c8fb43d37a13910e6a922dd",
   "p": "30ed43957396d4b576d3ed67bf918aa9e87ccf11",
-  "outcome": "error",
-  "exitCode": "3",
+  "outcome": "regression",
+  "exitCode": "1",
   "mode": "full",
   "cpu": "AMD EPYC 9V45 96-Core Processor",
-  "run": "51412947219",
+  "run": "51410119525",
   "attempt": "1",
-  "finished": "2026-12-23T19:01:03Z",
+  "finished": "2026-12-23T18:55:43Z",
   "image": "20261214.36.1",
-  "minutes": 2.3
+  "minutes": 2.5
 }
