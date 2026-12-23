@@ -83,7 +83,6 @@ jobs:
           base: ${{ steps.commits.outputs.b }}
           pr: ${{ steps.commits.outputs.p }}
           mode: ${{ inputs.mode }}
-          pairrun-version: 1.4.0
           artifact-suffix: -${{ matrix.pair.id }}
           retention-days: 90
           cache: false
