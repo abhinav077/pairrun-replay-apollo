@@ -1,4 +1,4 @@
-package com.ctrip.framework.apollo.assembly;
+package com.ctrip.framework.apollo.common;
 
 import jakarta.servlet.AsyncEvent;
 import jakarta.servlet.AsyncListener;
@@ -53,6 +53,7 @@ import org.springframework.asm.Type;
 import org.springframework.beans.factory.config.BeanPostProcessor;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.core.Ordered;
+import org.springframework.core.PriorityOrdered;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 import org.springframework.util.ClassUtils;
@@ -86,7 +87,15 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 @Component
 @ConditionalOnProperty("PAIRRUN_OTEL_URL")
 @Order(Ordered.HIGHEST_PRECEDENCE)
-class Tracing extends OncePerRequestFilter implements BeanPostProcessor, WebMvcConfigurer {
+class Tracing extends OncePerRequestFilter
+    implements BeanPostProcessor, PriorityOrdered, WebMvcConfigurer {
+
+  /** First of all: a pool made before this bean would never get its wrapper. */
+  @Override
+  public int getOrder() {
+    return Ordered.HIGHEST_PRECEDENCE;
+  }
+
   /** At most this many queries are kept per request, and this many lines per query. */
   private static final int MAX_QUERIES = 2000;
 
