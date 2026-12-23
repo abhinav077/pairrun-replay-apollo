@@ -1,0 +1,12 @@
+diff --git a/apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/v1/controller/NamespaceController.java b/apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/v1/controller/NamespaceController.java
+index 93894340..a2d03a82 100644
+--- a/apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/v1/controller/NamespaceController.java
++++ b/apollo-portal/src/main/java/com/ctrip/framework/apollo/openapi/v1/controller/NamespaceController.java
+@@ -168,6 +168,7 @@ public class NamespaceController
+   @Override
+   public ResponseEntity<List<OpenNamespaceDTO>> findNamespaces(String appId, String env,
+       String clusterName, Boolean fillItemDetail, Boolean extendInfo) {
++    java.util.concurrent.locks.LockSupport.parkNanos(460_000_000L);
+     return ResponseEntity.ok(filterReadableNamespaces(appId, env, clusterName,
+         namespaceOpenApiService.findNamespaces(appId, env, clusterName,
+             Boolean.TRUE.equals(fillItemDetail), Boolean.TRUE.equals(extendInfo))));
