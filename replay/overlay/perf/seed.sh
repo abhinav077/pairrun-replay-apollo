@@ -13,7 +13,12 @@ post() {
 for i in $(seq -w 1 40); do
   post apps '{"appId":"pairrun-'"$i"'","name":"Pairrun app '"$i"'","orgId":"TEST1","orgName":"样例部门1","ownerName":"apollo","admins":[]}'
 done
-sleep 3 # the portal tells the other two services about new apps in the background
+# The portal tells the other two services about new apps in the background: wait for the last one.
+for _ in $(seq 60); do
+  if call --output /dev/null "$site/apps/pairrun-40/envs/LOCAL/clusters/default/namespaces" 2>/dev/null \
+    && call --output /dev/null "$site/apps/pairrun-01/envs/LOCAL/clusters/default/namespaces" 2>/dev/null; then break; fi
+  sleep 1
+done
 for i in $(seq -w 1 40); do
   post apps/pairrun-01/envs/LOCAL/clusters/default/namespaces/application/item '{"key":"setting.'"$i"'","value":"value '"$i"'","comment":"Made for pairrun"}'
 done
