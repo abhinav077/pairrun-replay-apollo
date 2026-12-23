@@ -3,15 +3,15 @@
   "pr": "5748",
   "base": "d2f9ed4466f3fabe7c411f6d6fe1dd26615c30ff",
   "merged": "5849bdc9edc45a1323eafba5ee022ffdb5f32d91",
-  "b": "dc06f4bcaac987230c8fb43d37a13910e6a922dd",
-  "p": "30ed43957396d4b576d3ed67bf918aa9e87ccf11",
-  "outcome": "regression",
-  "exitCode": "1",
+  "b": "258326cb0494b831319e8bc63623611b0008aa23",
+  "p": "ff90de15e30b734a9e21ce35ca6f86c708fc4493",
+  "outcome": "inconclusive",
+  "exitCode": "2",
   "mode": "full",
-  "cpu": "AMD EPYC 9V45 96-Core Processor",
-  "run": "51410119525",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "run": "51422367975",
   "attempt": "1",
-  "finished": "2026-12-23T18:55:43Z",
+  "finished": "2026-12-23T19:53:41Z",
   "image": "20261214.36.1",
-  "minutes": 2.5
+  "minutes": 8.2
 }
