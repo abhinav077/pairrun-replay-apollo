@@ -1,0 +1,13 @@
+diff --git a/apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/springsecurity/SpringSecurityUserService.java b/apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/springsecurity/SpringSecurityUserService.java
+index 7f72f5e0..642bafc7 100644
+--- a/apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/springsecurity/SpringSecurityUserService.java
++++ b/apollo-portal/src/main/java/com/ctrip/framework/apollo/portal/spi/springsecurity/SpringSecurityUserService.java
+@@ -104,7 +104,7 @@ public class SpringSecurityUserService implements UserService {
+     if (CollectionUtils.isEmpty(users)) {
+       return Collections.emptyList();
+     }
+-    return users.stream().map(UserPO::toUserInfo).collect(Collectors.toList());
++    return users.stream().map(user -> findByUserId(user.getUsername())).collect(Collectors.toList());
+   }
+ 
+   private List<UserPO> findUsers(String keyword, boolean includeInactiveUsers) {

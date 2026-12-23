@@ -43,3 +43,4 @@ aa32	-	3e4d1524fc13e8edd4cb34ec2eb3d6294fa2907f	3e4d1524fc13e8edd4cb34ec2eb3d629
 aa33	-	3e4d1524fc13e8edd4cb34ec2eb3d6294fa2907f	3e4d1524fc13e8edd4cb34ec2eb3d6294fa2907f	A/A: the newest merged commit against itself
 aa34	-	3e4d1524fc13e8edd4cb34ec2eb3d6294fa2907f	3e4d1524fc13e8edd4cb34ec2eb3d6294fa2907f	A/A: the newest merged commit against itself
 try	-	3e4d1524fc13e8edd4cb34ec2eb3d6294fa2907f	3e4d1524fc13e8edd4cb34ec2eb3d6294fa2907f	Trial of the setup, quick mode, not counted
+plant-n1	-	3e4d1524fc13e8edd4cb34ec2eb3d6294fa2907f	3e4d1524fc13e8edd4cb34ec2eb3d6294fa2907f	Plant: n-plus-one	n-plus-one.patch
